@@ -32,6 +32,14 @@ pub fn decode(bytes: &[u8]) -> Approval {
     }
 }
 
+/// Encodes the two StartupApproved states Windows writes when a user changes an entry in Task Manager.
+pub fn encode(enabled: bool, filetime: u64) -> [u8; LEN] {
+    let mut bytes = [0; LEN];
+    bytes[..4].copy_from_slice(&(if enabled { 2u32 } else { 3u32 }).to_le_bytes());
+    bytes[4..].copy_from_slice(&filetime.to_le_bytes());
+    bytes
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -71,5 +79,12 @@ mod tests {
         longer.push(0);
         assert_eq!(decode(&longer), Approval::Unknown);
         assert_eq!(decode(&vec![3u8; 100_000]), Approval::Unknown);
+    }
+
+    #[test]
+    fn encoded_choices_round_trip() {
+        let time = 0x01dc_b048_da4a_99c1;
+        assert_eq!(decode(&encode(false, time)), Approval::Disabled { since: Some(time) });
+        assert_eq!(decode(&encode(true, time)), Approval::Enabled { changed: Some(time) });
     }
 }
