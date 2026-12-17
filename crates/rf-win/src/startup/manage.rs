@@ -11,7 +11,7 @@ use windows::Win32::System::Registry::{
 use windows::Win32::System::SystemInformation::GetSystemTimeAsFileTime;
 use windows::core::PCWSTR;
 
-use super::model::{Approval, Presence, Running, ShortcutState, Source, StartupEntry};
+use super::model::{Approval, Source, StartupEntry};
 use crate::wide::wide;
 
 const APPROVED_BASE: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved";
@@ -77,6 +77,7 @@ fn now_filetime() -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use super::super::model::{Presence, Running, ShortcutState};
 
     fn entry(source: Source, approval: Approval) -> StartupEntry {
         StartupEntry {
