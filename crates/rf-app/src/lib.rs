@@ -97,6 +97,7 @@ mod spring_load;
 mod suggest;
 mod notices;
 mod settings_view;
+mod startup_apps_page;
 mod share;
 mod taskbar_preview;
 mod update_splash;

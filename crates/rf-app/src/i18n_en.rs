@@ -3480,5 +3480,22 @@ pub const EN: &[(&str, &str)] = &[
     // Restart and shut down without asking first (issue 3196)
     ("Yeniden başlat ve kapat sormadan çalışsın", "Restart and shut down without asking first"),
     ("Başlat panelinin ya da Dock menüsünün güç menüsünde Yeniden başlat ya da Kapat seçilince onay adımı atlanır", "Skip the confirmation step when choosing Restart or Shut down in the power menu of the Start panel or Dock menu"),
+    // Startup apps page: its entries use the per-user choices Windows exposes in StartupApproved.
+    ("Başlangıç uygulamaları", "Startup apps"),
+    ("Windows açıldığında çalışan uygulamaları görüntüleme ve yönetme", "View and manage apps that run when Windows starts"),
+    ("Etkinleştirin veya devre dışı bırakın. Bu sayfa kayıt defteri girişlerini ve Başlangıç klasöründeki kısayolları gösterir; Mağaza uygulamaları ve Zamanlanmış Görevler Windows'un başlangıç ayarlarından yönetilir.", "Turn entries on or off. This page lists registry entries and shortcuts in the Startup folders; Store apps and scheduled tasks are managed in Windows Startup settings."),
+    ("Windows başlangıç ayarlarını aç", "Open Windows Startup settings"),
+    ("Kayıt defteri · tüm kullanıcılar", "Registry · all users"),
+    ("Kayıt defteri · bu kullanıcı", "Registry · this user"),
+    ("Başlangıç klasörü · bu kullanıcı", "Startup folder · this user"),
+    ("Başlangıç klasörü · tüm kullanıcılar", "Startup folder · all users"),
+    ("Durum bilinmiyor; bu giriş değiştirilmedi", "The state is unknown; this entry was left unchanged"),
+    ("Devre dışı", "Off"),
+    ("Etkin", "On"),
+    ("Windows tarafından yönetiliyor", "Managed by Windows"),
+    ("Değişiklik kaydedilemedi", "The change could not be saved"),
+    ("Başlangıç girdileri yükleniyor…", "Loading startup entries…"),
+    ("Başlangıç uygulaması bulunamadı", "No startup apps found"),
+    ("Windows'un ek başlangıç girdileri için Windows başlangıç ayarlarını açın.", "Open Windows Startup settings to see other startup entries."),
 ];
 

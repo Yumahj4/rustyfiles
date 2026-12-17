@@ -492,6 +492,9 @@ fn page_parts(page: Page, p: &Palette, s: &Settings, cx: &mut App) -> Vec<(Sub, 
 
 /// A sub-page's settings: its parts of every old page that gives it rows.
 fn build_sub(sub: Sub, p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
+    if sub == Sub::StartupApps {
+        return crate::startup_apps_page::page(p, cx);
+    }
     let mut out = Vec::new();
     for page in PAGES.iter().map(|x| x.0).filter(|&pg| sources_of(pg).contains(&sub)) {
         for (part, rows) in page_parts(page, p, s, cx) {

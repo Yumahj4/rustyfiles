@@ -32,6 +32,7 @@ pub enum Cat {
 pub enum Sub {
     GeneralLanguage,
     GeneralStartup,
+    StartupApps,
     GeneralOps,
     GeneralBackup,
     GeneralSeasonal,
@@ -124,9 +125,10 @@ const fn s(sub: Sub, cat: Cat, icon: L, name: &'static str, blurb: &'static str,
 }
 
 /// Every sub-page, in the order of its category's cards.
-pub static SUBS: [SubInfo; 47] = [
+pub static SUBS: [SubInfo; 48] = [
     s(Sub::GeneralLanguage, Cat::General, L::Languages, "Dil ve bölge", "Arayüzün dili, tarih ve boyut biçimi", true),
     s(Sub::GeneralStartup, Cat::General, L::Power, "Başlangıç", "Açılışta ne açılır, Windows ile başlatma, arka planda çalışma", true),
+    s(Sub::StartupApps, Cat::General, L::Power, "Başlangıç uygulamaları", "Windows açıldığında çalışan uygulamaları görüntüleme ve yönetme", true),
     s(Sub::GeneralOps, Cat::General, L::ListChecks, "İşlemler ve bildirimler", "Kopyalama ilerlemesi, bitince bildirim ve ses", true),
     s(Sub::GeneralBackup, Cat::General, L::Archive, "Ayarları yedekle", "Ayarları dışa ve içe aktarma, ayar dosyası", true),
     s(Sub::GeneralSeasonal, Cat::General, L::Snowflake, "Sezonsal", "Yılbaşı gibi dönemlerin süsleri", true),
@@ -284,6 +286,7 @@ pub fn arg_of(sub: Sub) -> &'static str {
     match sub {
         Sub::GeneralLanguage => "language",
         Sub::GeneralStartup => "startup",
+        Sub::StartupApps => "startupapps",
         Sub::GeneralOps => "operations",
         Sub::GeneralBackup => "backup",
         Sub::GeneralSeasonal => "seasonal",
